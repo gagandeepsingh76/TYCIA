@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TYCIA Foundation — Stories &amp; Grassroots Journal</title>
+  <link rel="stylesheet" href="/styles.css?v=6" />
+</head>
+<body>
+  <!-- ==================== SURFACE 1: DEDICATED NORMAL READER VIEW (/) ==================== -->
+  <div id="publicShell" class="pub-shell">
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="wordmark" onclick="switchReaderSection('journal')">
+          <img class="wordmark-logo" src="https://tyciafoundation.org/public/img/Tycia%201.webp" alt="TYCIA Foundation" onerror="this.style.display='none'" />
+          <div>
+            <div class="wordmark-title">TYCIA Foundation</div>
+            <div class="wordmark-sub">Turn Your Concern Into Action</div>
+          </div>
+        </div>
+        <nav class="masthead-nav">
+          <button class="reader-nav-btn active" id="rNavJournal" onclick="switchReaderSection('journal')">Journal</button>
+          <button class="reader-nav-btn" id="rNavPrograms" onclick="switchReaderSection('programs')">Our Programs</button>
+          <button class="reader-nav-btn" id="rNavAbout" onclick="switchReaderSection('about')">About TYCIA</button>
+          <a class="reader-nav-btn" href="https://tyciafoundation.org/donate.html" target="_blank" rel="noopener">Support TYCIA ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <div id="readerTopicStrip" class="topic-strip">
+      <div class="topic-strip-inner">
+        <div class="cat-tabs" id="pillarFilterBar">
+          <button class="cat-tab active" onclick="setPillarFilter('All', this)">All Stories</button>
+          <button class="cat-tab" onclick="setPillarFilter('Education', this)">Education</button>
+          <button class="cat-tab" onclick="setPillarFilter('Criminal Justice', this)">Criminal Justice</button>
+          <button class="cat-tab" onclick="setPillarFilter('Youth Leadership', this)">Youth Leadership</button>
+          <button class="cat-tab" onclick="setPillarFilter('Livelihoods', this)">Livelihoods</button>
+          <button class="cat-tab" onclick="setPillarFilter('Disaster Relief', this)">Disaster Relief</button>
+        </div>
+        <input
+          type="search"
+          id="publicSearchInput"
+          name="tycia_journal_search"
+          autocomplete="off"
+          data-lpignore="true"
+          data-form-type="other"
+          readonly
+          onfocus="this.removeAttribute('readonly');"
+          class="pub-search"
+          placeholder="Search stories..."
+          oninput="loadPublicPosts()"
+        />
+      </div>
+    </div>
+
+    <main class="pub-main">
+      <!-- Reader Section A: Journal Feed & Article Reader -->
+      <section id="readerJournalSec">
+        <div id="pubIntro" class="pub-intro">
+          <h1>Turn Your Concern Into Action.</h1>
+          <p>TYCIA Foundation is a Non-Governmental Organisation registered in 2011 working in the domains of Education, Criminal Justice, Youth Leadership, Disaster Relief, Health, and Livelihoods generation.</p>
+        </div>
+        <div id="publicPostsFeed"></div>
+        <div id="publicPostReader" class="hidden"></div>
+      </section>
+
+      <!-- Reader Section B: Official Programs from tyciafoundation.org -->
+      <section id="readerProgramsSec" class="hidden">
+        <div class="pub-intro">
+          <h1>Our Core Programs</h1>
+          <p>Bridging society's gaps by empowering marginalized and at-risk communities across India through focused, grassroots initiatives.</p>
+        </div>
+        <div class="program-grid">
+          <div class="program-block">
+            <h3>Education</h3>
+            <ul>
+              <li><strong>1000 and You:</strong> Supporting learning of children from Korku tribe and mainstreaming school dropouts back into the formal schooling system.</li>
+              <li><strong>Unnati:</strong> Supporting young women in Grades 10–12 across Delhi Government schools in STEM with coaching, life skills, and scholarships.</li>
+              <li><strong>Digital Mountains:</strong> Equipping rural Uttarakhand schools with smart classrooms, technology, and teacher training (80+ students, 7 teachers).</li>
+              <li><strong>Pathshala:</strong> Learning centers providing experiential learning and tuition sessions to youth in Delhi.</li>
+            </ul>
+            <button class="btn btn-sm" onclick="browsePillarStories('Education')">Read Education Stories →</button>
+          </div>
+
+          <div class="program-block">
+            <h3>Criminal Justice</h3>
+            <ul>
+              <li><strong>Better Life Prison School:</strong> Contextualized literacy and academic instruction for inmates in Delhi and Gurgaon prisons.</li>
+              <li><strong>Project Unlearn Fellowship:</strong> Sexual respect, addiction management, and civics training for incarcerated individuals.</li>
+              <li><strong>Kunji:</strong> Rehabilitation hotline connecting recently released individuals to essential resources and support.</li>
+              <li><strong>Second Chance Fellowship:</strong> Incubator for changemakers working in the criminal justice space.</li>
+            </ul>
+            <button class="btn btn-sm" onclick="browsePillarStories('Criminal Justice')">Read Criminal Justice Stories →</button>
+          </div>
+
+          <div class="program-block">
+            <h3>Youth Leadership</h3>
+            <ul>
+              <li><strong>Leadership Collective:</strong> Leadership program in India bringing together minority youth from nine countries.</li>
+              <li><strong>Pagdandi Yatra:</strong> Self-discovery and rural immersion program in the Satpura Forest, Madhya Pradesh.</li>
+              <li><strong>Project Prayas:</strong> Developing holistic assessment tools enabling individuals of all ages to reach their full potential.</li>
+            </ul>
+            <button class="btn btn-sm" onclick="browsePillarStories('Youth Leadership')">Read Youth Leadership Stories →</button>
+          </div>
+
+          <div class="program-block">
+            <h3>Livelihoods &amp; Disaster Relief</h3>
+            <ul>
+              <li><strong>Samarth:</strong> Business support and training for families who lost their primary earner during COVID-19.</li>
+              <li><strong>Saksham:</strong> Rehabilitating street vendors of Delhi and Srinagar post-lockdown.</li>
+              <li><strong>Disaster Relief &amp; Health:</strong> Rapid community crisis response, medical tele-consultations, and ration distribution.</li>
+            </ul>
+            <button class="btn btn-sm" onclick="browsePillarStories('Livelihoods')">Read Livelihoods Stories →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reader Section C: Official About & Contact from tyciafoundation.org -->
+      <section id="readerAboutSec" class="hidden">
+        <div class="reader-wrap" style="margin:0;">
+          <div class="story-pillar">Est. 2011 · New Delhi</div>
+          <h1 class="reader-title">Our Story &amp; Mission</h1>
+          <div class="reader-summary">
+            <div class="reader-summary-label">Official Mission</div>
+            <div>To contribute to building a nation where all people can gain equitable access to attain quality education, healthcare and livelihood opportunities, and where all the communities can realize their full potential and inequalities are minimized.</div>
+          </div>
+          <div class="reader-prose">
+            <p>Turn Your Concern Into Action (TYCIA) Foundation is a not-for-profit organization founded in 2011 out of two college friends' disquiet at seeing migrant children who were not enrolled in school playing and working on the streets of Delhi.</p>
+            <p>Since its inception, TYCIA has honed a holistic approach to change-making, keeping special focus on communities at risk that are often ignored—from tribal communities and rural mountain schools to incarcerated youth seeking a second chance.</p>
+            <h2>Leadership &amp; Contact</h2>
+            <ul>
+              <li><strong>Co-Founder &amp; CEO:</strong> Saanchi</li>
+              <li><strong>Co-Founder &amp; CGO:</strong> Mohit Raj (Ashoka Fellow &amp; Obama Foundation Scholar)</li>
+              <li><strong>Office:</strong> N-33, 2nd Floor, Greenpark Extension, New Delhi-110016</li>
+              <li><strong>Email:</strong> tyciafoundation@gmail.com &nbsp;|&nbsp; <strong>Phone:</strong> 99994 81241 / 98711 92983</li>
+            </ul>
+          </div>
+          <p style="margin-top:16px;"><a class="btn btn-sm" href="https://tyciafoundation.org/" target="_blank" rel="noopener">Visit Official Website (tyciafoundation.org) ↗</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pub-footer">
+      <div class="pub-footer-inner">
+        <span>TYCIA Foundation · N-33, 2nd Floor, Greenpark Extension, New Delhi-110016 · tyciafoundation@gmail.com</span>
+        <a href="/portal" onclick="event.preventDefault(); openPortalRoute();" style="color:var(--ink-muted); text-decoration:none; font-size:12px;">Team Editorial Portal</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== SURFACE 2A: SEPARATE STAFF PORTAL LOGIN (/portal) ==================== -->
+  <div id="portalAuthShell" class="portal-auth-page hidden">
+    <div style="margin-bottom:18px; text-align:center;">
+      <img src="https://tyciafoundation.org/public/img/Tycia%201.webp" alt="TYCIA Foundation" style="height:40px; margin-bottom:6px;" onerror="this.style.display='none'" />
+      <h2 style="font-family:var(--serif); font-size:22px;">TYCIA Editorial Portal</h2>
+      <p class="hint">Internal team workspace for Authors, Content Reviewers, and Chief Admin</p>
+    </div>
+
+    <div class="portal-auth-card">
+      <div class="modal-tabs" id="portalAuthTabs">
+        <button class="modal-tab active" id="tabLoginPw" onclick="switchAuthTab('loginPw')">Log In</button>
+        <button class="modal-tab" id="tabRegister" onclick="switchAuthTab('register')">Register</button>
+      </div>
+
+      <div id="authFeedback"></div>
+
+      <form id="paneLoginPw" onsubmit="event.preventDefault(); submitPasswordLogin();">
+        <div class="form-group">
+          <label>Email</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="username" class="form-control" placeholder="name@tyciafoundation.org" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" class="form-control" placeholder="Enter password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Log In</button>
+        <div style="margin-top:12px; text-align:right;">
+          <button type="button" onclick="switchAuthTab('forgot')" style="background:none; border:none; color:var(--ink-secondary); font-size:12.5px; font-weight:600; cursor:pointer; text-decoration:underline;">Forgot password?</button>
+        </div>
+      </form>
+
+      <form id="paneRegister" class="hidden" onsubmit="event.preventDefault();">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input id="regName" name="name" autocomplete="name" class="form-control" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input id="regEmail" name="email" type="email" autocomplete="email" class="form-control" placeholder="you@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label>Password (min 8 chars) *</label>
+          <input id="regPassword" name="new_password" type="password" autocomplete="new-password" class="form-control" placeholder="Min 8 characters" />
+        </div>
+        <p class="hint" style="margin-bottom:12px;">Self-registration creates a Reader account. Editorial roles (Author, Content Team, Chief Admin) are assigned internally by Chief Admin.</p>
+        <button type="button" class="btn btn-teal" id="btnReqRegOtp" style="width:100%; margin-bottom:10px;" onclick="requestRegisterOtp()">Send Verification OTP</button>
+        <div id="regVerifyBox" class="hidden">
+          <div class="form-group">
+            <label>Enter 6-Digit Verification OTP *</label>
+            <input id="regOtpCode" maxlength="6" inputmode="numeric" autocomplete="one-time-code" class="form-control" placeholder="123456" onkeydown="if(event.key==='Enter') verifyRegisterOtp()" />
+          </div>
+          <button type="button" class="btn btn-primary" id="btnVerifyRegOtp" style="width:100%;" onclick="verifyRegisterOtp()">Verify OTP &amp; Register</button>
+        </div>
+      </form>
+
+      <div id="readerAccountCard" class="hidden" style="text-align:center;">
+        <div class="badge b-slate" style="margin-bottom:8px;">Reader Account</div>
+        <h3 id="readerAccountName" style="font-size:17px; margin-bottom:6px;"></h3>
+        <p class="hint" style="margin-bottom:14px;">Your account currently has Reader access. A Chief Admin can assign you an Author, Content Team, or Admin role internally.</p>
+        <div style="display:flex; gap:8px; justify-content:center;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="enterPublicJournal(true)">Open Public Journal</button>
+          <button type="button" class="btn btn-sm" onclick="logout(true)">Sign Out</button>
+        </div>
+      </div>
+
+      <form id="paneForgot" class="hidden" onsubmit="event.preventDefault();">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:14px;">Reset Password via Email OTP</strong>
+          <button type="button" onclick="switchAuthTab('loginPw')" style="background:none; border:none; color:var(--ink-secondary); font-size:12px; cursor:pointer; text-decoration:underline;">← Back to Log In</button>
+        </div>
+        <div class="form-group">
+          <label>Account Email</label>
+          <input id="forgotEmail" name="email" type="email" autocomplete="email" class="form-control" placeholder="name@tyciafoundation.org" />
+        </div>
+        <button type="button" class="btn btn-teal" id="btnReqForgotOtp" style="width:100%; margin-bottom:10px;" onclick="requestForgotOtp()">Send Reset OTP</button>
+        <div id="forgotResetBox" class="hidden">
+          <div class="form-group">
+            <label>6-Digit Reset OTP</label>
+            <input id="forgotOtpCode" maxlength="6" inputmode="numeric" autocomplete="one-time-code" class="form-control" placeholder="123456" />
+          </div>
+          <div class="form-group">
+            <label>New Password (min 8 chars)</label>
+            <input id="forgotNewPw" name="new_password" type="password" autocomplete="new-password" class="form-control" placeholder="New password" />
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="submitForgotReset()">Update Password &amp; Log In</button>
+        </div>
+      </form>
+    </div>
+
+    <p style="margin-top:16px;"><button class="btn btn-sm" onclick="enterPublicJournal(true)">← Return to Public Reader Journal</button></p>
+  </div>
+
+  <!-- ==================== SURFACE 2B: INTERNAL EDITORIAL WORKSPACE ==================== -->
+  <div id="workspaceShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div>
+        <div class="sb-brand">
+          <div class="sb-brand-title">TYCIA Editorial Desk</div>
+          <div id="sbUserLine" class="hint" style="margin-top:3px;"></div>
+          <span id="sbRoleBadge" class="sb-brand-role"></span>
+        </div>
+
+        <nav class="sb-nav">
+          <div class="sb-section-label">Editorial Workflow</div>
+          <button class="sb-link hidden" id="navStudio" data-pane="studio" onclick="switchWorkspacePane('studio')">Author Studio</button>
+          <button class="sb-link hidden" id="navContent" data-pane="content" onclick="switchWorkspacePane('content')">Content Team Review</button>
+          <button class="sb-link hidden" id="navAdmin" data-pane="admin" onclick="switchWorkspacePane('admin')">Publishing &amp; Vault</button>
+
+          <div class="sb-section-label hidden" id="sbTechLabel">Tech &amp; Governance</div>
+          <button class="sb-link hidden" id="navLogs" data-pane="logs" onclick="switchWorkspacePane('logs')">Team, Roles &amp; Emails</button>
+          <button class="sb-link hidden" id="navTech" data-pane="tech" onclick="switchWorkspacePane('tech')">Tech, AI &amp; AEO Console</button>
+        </nav>
+      </div>
+
+      <div class="sb-footer">
+        <button class="btn btn-sm" onclick="enterPublicJournal(true)">← View Public Journal</button>
+        <button class="btn btn-sm" onclick="logout(true)">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="ws-main">
+      <!-- PANE 1: AUTHOR STUDIO -->
+      <section id="paneStudio" class="hidden">
+        <div class="ws-header">
+          <div>
+            <h1>Author Studio</h1>
+            <p>Draft stories from assigned topics, run the internal quality &amp; fact check, and submit to the Content Team.</p>
+          </div>
+          <button class="btn btn-accent" onclick="resetComposer()">+ New Story Draft</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-title">Assigned Topics</div>
+            <div id="studioTopicsList"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">My Stories &amp; Status</div>
+            <div id="studioArticlesList"></div>
+          </div>
+        </div>
+
+        <div class="editor-split">
+          <div class="panel">
+            <div class="panel-title" id="composerHeading">Story Composer</div>
+            <div id="composerFeedback"></div>
+            <input type="hidden" id="artId" />
+            <input type="hidden" id="artTopicId" />
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Headline *</label>
+                <input id="artTitle" class="form-control" placeholder="Clear, descriptive story headline" />
+              </div>
+              <div class="form-group">
+                <label>TYCIA Domain *</label>
+                <select id="artPillar" class="form-control">
+                  <option value="Education">Education</option>
+                  <option value="Criminal Justice">Criminal Justice</option>
+                  <option value="Youth Leadership">Youth Leadership</option>
+                  <option value="Livelihoods">Livelihoods</option>
+                  <option value="Disaster Relief">Disaster Relief</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Subtitle</label>
+              <input id="artSubtitle" class="form-control" placeholder="Short context line shown beneath the headline" />
+            </div>
+
+            <div class="form-group">
+              <label>Story Overview (40–60 words) * <span id="daWordBadge" class="badge b-slate">0 words</span></label>
+              <textarea id="artDirectAnswer" rows="3" class="form-control" oninput="updateDaWordCount()" placeholder="Concise 40–60 word summary answering what this story is about..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <label style="margin:0;">Story Body (## Headings &amp; - Lists) *</label>
+                <div style="display:flex; gap:5px;">
+                  <button type="button" class="btn btn-sm" onclick="insertTemplateSnippet('heading')">+ Heading</button>
+                  <button type="button" class="btn btn-sm" onclick="insertTemplateSnippet('bullets')">+ List</button>
+                </div>
+              </div>
+              <textarea id="artBody" rows="11" class="form-control" placeholder="## Context&#10;&#10;Write your story here..."></textarea>
+            </div>
+
+            <details style="margin-bottom:12px;">
+              <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--ink-secondary); padding:6px 0;">Images, Sources, Tags &amp; Reader Q&amp;A</summary>
+              <div style="padding-top:10px;">
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label>Cover Image URL (or Google Drive share link)</label>
+                    <input id="artCoverUrl" class="form-control" oninput="previewComposerCover()" placeholder="https://drive.google.com/file/d/... or direct image URL" />
+                    <div style="display:flex; gap:8px; align-items:center; margin-top:6px;">
+                      <label class="btn btn-sm" style="margin:0; cursor:pointer;">
+                        Upload Image File
+                        <input type="file" id="artCoverFile" accept="image/*" class="hidden" onchange="uploadCoverFile(this)" />
+                      </label>
+                      <span id="artCoverUploadStatus" class="hint"></span>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Photo Caption / Alt Text</label>
+                    <input id="artCoverAlt" class="form-control" placeholder="Describe the photo" />
+                    <img id="artCoverPreview" class="hidden" style="margin-top:8px; width:100%; max-height:120px; object-fit:cover; border-radius:4px; border:1px solid var(--rule);" />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label>Topic Tags (comma-separated)</label>
+                    <input id="artTags" class="form-control" placeholder="Unnati, Delhi Education" />
+                  </div>
+                  <div class="form-group">
+                    <label>Reference Sources (Label | URL per line)</label>
+                    <textarea id="artSources" rows="2" class="form-control" placeholder="TYCIA Official Site | https://tyciafoundation.org/"></textarea>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Reader Q&amp;A Pairs (Question | Answer per line)</label>
+                  <textarea id="artFaqs" rows="3" class="form-control" placeholder="Who does this program serve? | Female students in Grades 10–12 across Delhi Govt schools."></textarea>
+                </div>
+              </div>
+            </details>
+
+            <div class="form-group" style="background:var(--paper); border:1px solid var(--rule); padding:10px 12px; border-radius:6px;">
+              <label style="display:flex; align-items:flex-start; gap:8px; margin:0; cursor:pointer; font-weight:500;">
+                <input type="checkbox" id="artConsent" style="margin-top:3px;" />
+                <span><strong>Beneficiary Consent &amp; Privacy Check:</strong> Confirm informed consent is obtained and no sensitive names, phone numbers, or identities of minors/inmates are exposed.</span>
+              </label>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn" onclick="saveArticleDraft()">Save Draft</button>
+              <button type="button" class="btn btn-teal" onclick="runAiGate(false)">Run Quality Check</button>
+              <button type="button" class="btn btn-accent" onclick="runAiGate(true)">Check &amp; Submit to Content Team</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Internal Pre-Submission Check</div>
+            <p class="hint" style="margin-bottom:10px;">For internal team use only — verifies formatting, facts against TYCIA's Vault, privacy safety, and search readiness.</p>
+            <div id="aiScorecardPanel">
+              <p class="hint">Save a draft and click <strong>Run Quality Check</strong> to view suggestions.</p>
+            </div>
+            <div id="articleCommentsHistory" style="margin-top:14px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANE 2: CONTENT TEAM DESK -->
+      <section id="paneContent" class="hidden">
+        <div class="ws-header">
+          <div>
+            <h1>Content Team Review Desk</h1>
+            <p>Assign story topics to writers and review drafts that cleared the internal quality check.</p>
+          </div>
+          <button class="btn btn-primary" onclick="toggleAssignTopicBox()">+ Assign Topic</button>
+        </div>
+
+        <div id="assignTopicPanel" class="panel hidden">
+          <div class="panel-title">Assign New Topic (Notifies Author via Email)</div>
+          <div id="topicFeedback"></div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Topic Title *</label>
+              <input id="topicTitle" class="form-control" placeholder="e.g., Pathshala Learning Centers 2026" />
+            </div>
+            <div class="form-group">
+              <label>TYCIA Domain</label>
+              <select id="topicPillar" class="form-control">
+                <option value="Education">Education</option>
+                <option value="Criminal Justice">Criminal Justice</option>
+                <option value="Youth Leadership">Youth Leadership</option>
+                <option value="Livelihoods">Livelihoods</option>
+                <option value="Disaster Relief">Disaster Relief</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="form-group">
+              <label>Assign To</label>
+              <select id="topicAssignee" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label>Target Due Date</label>
+              <input id="topicDueDate" type="date" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label>Keywords</label>
+              <input id="topicKeywords" class="form-control" placeholder="Pathshala, Delhi youth" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Brief</label>
+            <textarea id="topicBrief" rows="2" class="form-control" placeholder="Angles or verified data to include..."></textarea>
+          </div>
+          <button class="btn btn-accent" onclick="createTopic()">Assign Topic &amp; Send Email</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Awaiting Content Team Review</div>
+          <div id="contentQueueList"></div>
+        </div>
+
+        <div id="contentReviewWorkspace" class="panel hidden"></div>
+      </section>
+
+      <!-- PANE 3: CONTENT ADMIN / PUBLISHING, PUBLISHED BLOGS & VAULT -->
+      <section id="paneAdmin" class="hidden">
+        <div class="ws-header">
+          <div>
+            <h1>Content Admin — Publishing &amp; Vault</h1>
+            <p>Final sign-off, live publishing, managing published blogs with dates, and TYCIA's Knowledge Vault.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Awaiting Content Admin Approval &amp; Publication</div>
+          <div id="adminQueueList"></div>
+        </div>
+
+        <div id="adminReviewWorkspace" class="panel hidden"></div>
+
+        <div class="panel">
+          <div class="panel-title">Published Blogs (with Publish Date)</div>
+          <div id="publishedBlogsManager"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">TYCIA Verified Knowledge Vault (Internal Fact-Check Reference)</div>
+          <div id="vaultList" style="margin-bottom:12px;"></div>
+          <div class="grid-3">
+            <input id="vaultProgram" class="form-control" placeholder="Program (e.g., Pathshala)" />
+            <input id="vaultKey" class="form-control" placeholder="Key (e.g., program_scope)" />
+            <input id="vaultValue" class="form-control" placeholder="Verified fact statement..." />
+          </div>
+          <button class="btn btn-teal btn-sm" style="margin-top:8px;" onclick="addVaultFact()">+ Add Verified Fact</button>
+        </div>
+      </section>
+
+      <!-- PANE 4: TEAM & EMAIL NOTIFICATION LOGS (CHIEF ADMIN ONLY) -->
+      <section id="paneLogs" class="hidden">
+        <div class="ws-header">
+          <div>
+            <h1>Team Roles &amp; Notification Logs</h1>
+            <p>Add team members internally, assign the 5 platform roles, and monitor automated email notifications.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Add Staff Member Internally (Sends Welcome Email)</div>
+          <div id="addStaffFeedback"></div>
+          <div class="grid-3">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input id="staffName" class="form-control" placeholder="Staff full name" />
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input id="staffEmail" type="email" class="form-control" placeholder="staff@gmail.com" />
+            </div>
+            <div class="form-group">
+              <label>Team / Program</label>
+              <input id="staffDept" class="form-control" placeholder="Education / Criminal Justice" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Assign Role *</label>
+              <select id="staffRole" class="form-control">
+                <option value="AUTHOR">Internal Author</option>
+                <option value="CONTENT_TEAM">Content Team Reviewer</option>
+                <option value="CONTENT_ADMIN">Content Admin (Publish &amp; Manage)</option>
+                <option value="CHIEF_ADMIN">Chief Admin (Tech &amp; Full Access)</option>
+                <option value="READER">Community Reader</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Initial Password (min 8 chars) *</label>
+              <input id="staffPassword" type="password" class="form-control" placeholder="Min 8 characters" />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="createStaffInternally()">+ Add Team Member</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Team Directory (Promote or Update Roles)</div>
+          <div id="adminUsersTable"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Email Notification Log</div>
+          <div style="display:flex; gap:8px; margin-bottom:12px; max-width:460px;">
+            <input id="adminTestEmailTo" type="email" class="form-control" placeholder="Send test email to..." />
+            <button class="btn btn-teal btn-sm" onclick="sendAdminTestEmail()">Send Test</button>
+          </div>
+          <div id="emailLogsTable" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- PANE 5: TECH, AI SCORING & AEO CONSOLE (CHIEF ADMIN ONLY) -->
+      <section id="paneTech" class="hidden">
+        <div class="ws-header">
+          <div>
+            <h1>Tech, AI Scoring &amp; Search (AEO) Diagnostics</h1>
+            <p>Chief Admin technical dashboard for AI quality check health, email notification telemetry, audit logs, and crawler indexing.</p>
+          </div>
+        </div>
+
+        <div id="techMetricsGrid" class="grid-3" style="margin-bottom:18px;"></div>
+
+        <div class="grid-3">
+          <div class="panel">
+            <div class="panel-title">AI Crawler Index (<code>llms.txt</code>)</div>
+            <p class="hint" style="margin-bottom:10px;">Clean plain-text directory of TYCIA's mission and published stories for LLM search engines.</p>
+            <a class="btn btn-sm" href="/llms.txt" target="_blank">Open /llms.txt ↗</a>
+          </div>
+          <div class="panel">
+            <div class="panel-title">XML Sitemap (<code>sitemap.xml</code>)</div>
+            <p class="hint" style="margin-bottom:10px;">Auto-updated list of live article URLs for Google Search Console indexing.</p>
+            <a class="btn btn-sm" href="/sitemap.xml" target="_blank">Open /sitemap.xml ↗</a>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Crawler Rules (<code>robots.txt</code>)</div>
+            <p class="hint" style="margin-bottom:10px;">Explicitly permits Googlebot, OAI-SearchBot, PerplexityBot, and ClaudeBot.</p>
+            <a class="btn btn-sm" href="/robots.txt" target="_blank">Open /robots.txt ↗</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Published Articles — Internal AI Score &amp; Schema.org JSON-LD Inspector</div>
+          <div id="techPublishedTable"></div>
+          <div id="techJsonLdBox" class="hidden" style="margin-top:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong id="techJsonLdTitle" style="font-size:13px;"></strong>
+              <a id="techSsrLink" class="btn btn-sm" href="#" target="_blank">Open SSR /post Page ↗</a>
+            </div>
+            <pre id="techJsonLdPre" style="background:#18181B; color:#E4E4E7; padding:12px; border-radius:6px; font-size:11.5px; overflow-x:auto;"></pre>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Immutable Platform Audit Log</div>
+          <div id="techAuditTable"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js?v=7"></script>
+</body>
+</html>
